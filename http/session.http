@@ -1,0 +1,38 @@
+@host=http://127.0.0.1:8080
+
+### login
+POST {{host}}/login
+Content-Type: application/json
+
+{
+	"account": "player-1",
+	"password": "playpass"
+}
+
+> {%
+	var authToken = response.body.sessionId;
+    client.global.set("auth_token", authToken);
+%}
+
+### launch-game
+POST {{host}}/launchGame
+X-Auth-Token: {{auth_token}}
+Content-Type: application/json
+
+{
+	"game_code": "game-03"
+}
+
+### play
+POST {{host}}/play
+X-Auth-Token: {{auth_token}}
+Content-Type: application/json
+
+{
+	"game_code": "game-03"
+}
+
+### get-mission
+GET {{host}}/missions
+X-Auth-Token: {{auth_token}}
+Content-Type: application/json
